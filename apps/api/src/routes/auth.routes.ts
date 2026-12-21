@@ -42,9 +42,9 @@ authRouter.post("/login", (req, res) => {
 
   const rawRow = db
     .prepare(
-      "SELECT id, email, name, password_hash FROM users WHERE email = ?",
+      "SELECT id, email, name, password_hash FROM users WHERE LOWER(email) = ?",
     )
-    .get(credentials.email);
+    .get(credentials.username);
 
   // Mensaje genérico para no filtrar si el email existe o no en la base.
   if (
